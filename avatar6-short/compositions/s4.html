@@ -1,0 +1,165 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Noto Sans JP", sans-serif;
+      color: #161616;
+    }
+    .s4-band {
+      position: absolute;
+      left: 120px;
+      top: 290px;
+      width: 768px;
+      height: 330px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+    #s4-b {
+      opacity: 0;
+    }
+    #s4-native {
+      font-size: 52px;
+      font-weight: 900;
+    }
+    #s4-2k {
+      background: #ffffff;
+      border: 5px solid #161616;
+      border-radius: 32px;
+      box-shadow: 12px 12px 0 #161616;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 150px;
+      line-height: 1.05;
+      padding: 0 64px 8px;
+      color: #ff3d6e;
+    }
+    #s4-card {
+      position: relative;
+      width: 740px;
+      background: #ffffff;
+      border: 5px solid #161616;
+      border-radius: 28px;
+      box-shadow: 10px 10px 0 #161616;
+      padding: 18px 30px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #s4-title {
+      font-size: 40px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .s4-row {
+      display: grid;
+      grid-template-columns: 170px 1fr 150px;
+      align-items: center;
+      gap: 14px;
+    }
+    .s4-name {
+      font-size: 30px;
+      font-weight: 700;
+    }
+    .s4-track {
+      height: 40px;
+      border: 4px solid #161616;
+      border-radius: 12px;
+      background: #f1f1f1;
+      overflow: hidden;
+    }
+    .s4-bar {
+      height: 100%;
+      transform-origin: 0 50%;
+    }
+    #s4-bar-old {
+      width: 44.4%;
+      background: #9a9a9a;
+    }
+    #s4-bar-new {
+      width: 84.4%;
+      background: #ff3d6e;
+    }
+    .s4-val {
+      font-family: "Archivo Black", sans-serif;
+      font-size: 40px;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+    #s4-val-new {
+      color: #ff3d6e;
+    }
+    #s4-note {
+      font-size: 28px;
+      font-weight: 700;
+      color: #3a3a3a;
+    }
+    #s4-stamp {
+      position: absolute;
+      right: -34px;
+      top: -40px;
+      background: #ff3d6e;
+      color: #ffffff;
+      border: 5px solid #161616;
+      border-radius: 18px;
+      font-weight: 900;
+      font-size: 52px;
+      line-height: 1;
+      padding: 12px 22px;
+    }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div id="s4-a" class="s4-band">
+      <div id="s4-native">映像はネイティブ</div>
+      <div id="s4-2k">2K</div>
+    </div>
+    <div id="s4-b" class="s4-band">
+      <div id="s4-card" data-layout-allow-overlap>
+        <div id="s4-title">本物と見分けがつかない</div>
+        <div class="s4-row">
+          <div class="s4-name">前のモデル</div>
+          <div class="s4-track"><div id="s4-bar-old" class="s4-bar"></div></div>
+          <div id="s4-val-old" class="s4-val">44.4%</div>
+        </div>
+        <div class="s4-row">
+          <div class="s4-name">Avatar 6</div>
+          <div class="s4-track"><div id="s4-bar-new" class="s4-bar"></div></div>
+          <div id="s4-val-new" class="s4-val">84.4%</div>
+        </div>
+        <div id="s4-note">※HeyGen発表の調査結果</div>
+        <div id="s4-stamp">約2倍！</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Local time: global 21.1 s = 0.
+    const tl = gsap.timeline({ paused: true });
+    // 「映像は」21.35 「ネイティブ」21.8 「2K」22.4
+    tl.fromTo("#s4-native", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.3);
+    tl.fromTo("#s4-2k", { opacity: 0, scale: 1.9, rotation: -10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.35, ease: "back.out(2)" }, 1.3);
+    // Swap to the chart at 「HeyGenのテストでは」 23.2
+    tl.to("#s4-a", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in" }, 1.95);
+    tl.set("#s4-b", { opacity: 1 }, 2.1);
+    tl.fromTo("#s4-card", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.55, ease: "expo.out" }, 2.1);
+    tl.set(["#s4-val-old", "#s4-val-new", "#s4-stamp"], { opacity: 0 }, 2.1);
+    tl.set(["#s4-bar-old", "#s4-bar-new"], { scaleX: 0 }, 2.1);
+    // Old model bar: 「答えた人が」 ~26.0
+    tl.to("#s4-bar-old", { scaleX: 1, duration: 0.7, ease: "power2.out" }, 4.8);
+    tl.to("#s4-val-old", { opacity: 1, duration: 0.2 }, 5.3);
+    // Avatar 6 bar: 「84.4%」 ~27.0, the number counts up with the bar.
+    const counter = { v: 0 };
+    const valNew = document.getElementById("s4-val-new");
+    tl.set("#s4-val-new", { opacity: 1 }, 5.9);
+    tl.to("#s4-bar-new", { scaleX: 1, duration: 1.1, ease: "expo.out" }, 5.9);
+    tl.fromTo(counter, { v: 0 }, {
+      v: 84.4, duration: 1.1, ease: "expo.out",
+      onUpdate: () => { valNew.textContent = counter.v.toFixed(1) + "%"; },
+    }, 5.9);
+    // 「約2倍」 ~30.6
+    tl.fromTo("#s4-stamp", { opacity: 0, scale: 1.8, rotation: 14 }, { opacity: 1, scale: 1, rotation: 7, duration: 0.32, ease: "back.out(2)" }, 9.0);
+    tl.to("#s4-b", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 10.2);
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

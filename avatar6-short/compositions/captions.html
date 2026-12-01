@@ -1,0 +1,156 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Noto Sans JP", sans-serif;
+    }
+    .cap {
+      position: absolute;
+      left: 120px;
+      top: 632px;
+      width: 768px;
+      text-align: center;
+      overflow: visible;
+      opacity: 0;
+    }
+    .cap span {
+      display: inline-block;
+      background: #161616;
+      color: #ffffff;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.25;
+      padding: 6px 22px 8px;
+      border-radius: 14px;
+      white-space: nowrap;
+    }
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920">
+      <div id="cap0" class="cap"><span>HeyGenのアバターが</span></div>
+      <div id="cap1" class="cap"><span>ついに「アバター6」に進化！</span></div>
+      <div id="cap2" class="cap"><span>一番の驚きは</span></div>
+      <div id="cap3" class="cap"><span>身振り手振り</span></div>
+      <div id="cap4" class="cap"><span>台本の意味を理解して</span></div>
+      <div id="cap5" class="cap"><span>数えるときは指を折り</span></div>
+      <div id="cap6" class="cap"><span>指し示すときは手を向ける</span></div>
+      <div id="cap7" class="cap"><span>ジェスチャーが</span></div>
+      <div id="cap8" class="cap"><span>自動で付くんです</span></div>
+      <div id="cap9" class="cap"><span>しかも動きは</span></div>
+      <div id="cap10" class="cap"><span>言葉で指示できます</span></div>
+      <div id="cap11" class="cap"><span>「落ち着いて」</span></div>
+      <div id="cap12" class="cap"><span>「笑顔で」と書くだけ</span></div>
+      <div id="cap13" class="cap"><span>映像はネイティブ2K</span></div>
+      <div id="cap14" class="cap"><span>HeyGenのテストでは</span></div>
+      <div id="cap15" class="cap"><span>本物と見分けがつかない</span></div>
+      <div id="cap16" class="cap"><span>と答えた人が</span></div>
+      <div id="cap17" class="cap"><span>84.4%</span></div>
+      <div id="cap18" class="cap"><span>前のモデルの約2倍です</span></div>
+      <div id="cap19" class="cap"><span>作ったアバターも</span></div>
+      <div id="cap20" class="cap"><span>撮り直しなしでアバター6に</span></div>
+      <div id="cap21" class="cap"><span>実は今話している私も</span></div>
+      <div id="cap22" class="cap"><span>写真1枚から</span></div>
+      <div id="cap23" class="cap"><span>作ったアバターなんです</span></div>
+      <div id="cap24" class="cap"><span>Webアプリはもちろん</span></div>
+      <div id="cap25" class="cap"><span>APIやMCPからも使えるので</span></div>
+      <div id="cap26" class="cap"><span>AIエージェントで</span></div>
+      <div id="cap27" class="cap"><span>動画を量産できます</span></div>
+      <div id="cap28" class="cap"><span>あなたのアバターも</span></div>
+      <div id="cap29" class="cap"><span>今日からアバター6で</span></div>
+  </div>
+  <script>
+    // Times come from the A-roll: pauses (silencedetect) and Whisper character timings, words from the approved script.
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap0", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 0.34);
+    tl.to("#cap0", { opacity: 0, duration: 0.1, ease: "power2.in" }, 1.85);
+    tl.set("#cap0", { opacity: 0, visibility: "hidden" }, 1.95);
+    tl.fromTo("#cap1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 1.91);
+    tl.to("#cap1", { opacity: 0, duration: 0.1, ease: "power2.in" }, 3.85);
+    tl.set("#cap1", { opacity: 0, visibility: "hidden" }, 3.95);
+    tl.fromTo("#cap2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 4.84);
+    tl.to("#cap2", { opacity: 0, duration: 0.1, ease: "power2.in" }, 5.75);
+    tl.set("#cap2", { opacity: 0, visibility: "hidden" }, 5.85);
+    tl.fromTo("#cap3", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 5.81);
+    tl.to("#cap3", { opacity: 0, duration: 0.1, ease: "power2.in" }, 7.05);
+    tl.set("#cap3", { opacity: 0, visibility: "hidden" }, 7.15);
+    tl.fromTo("#cap4", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 7.81);
+    tl.to("#cap4", { opacity: 0, duration: 0.1, ease: "power2.in" }, 9.40);
+    tl.set("#cap4", { opacity: 0, visibility: "hidden" }, 9.50);
+    tl.fromTo("#cap5", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 9.46);
+    tl.to("#cap5", { opacity: 0, duration: 0.1, ease: "power2.in" }, 11.30);
+    tl.set("#cap5", { opacity: 0, visibility: "hidden" }, 11.40);
+    tl.fromTo("#cap6", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 11.36);
+    tl.to("#cap6", { opacity: 0, duration: 0.1, ease: "power2.in" }, 13.10);
+    tl.set("#cap6", { opacity: 0, visibility: "hidden" }, 13.20);
+    tl.fromTo("#cap7", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 13.83);
+    tl.to("#cap7", { opacity: 0, duration: 0.1, ease: "power2.in" }, 14.50);
+    tl.set("#cap7", { opacity: 0, visibility: "hidden" }, 14.60);
+    tl.fromTo("#cap8", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 14.56);
+    tl.to("#cap8", { opacity: 0, duration: 0.1, ease: "power2.in" }, 15.40);
+    tl.set("#cap8", { opacity: 0, visibility: "hidden" }, 15.50);
+    tl.fromTo("#cap9", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 15.91);
+    tl.to("#cap9", { opacity: 0, duration: 0.1, ease: "power2.in" }, 16.80);
+    tl.set("#cap9", { opacity: 0, visibility: "hidden" }, 16.90);
+    tl.fromTo("#cap10", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 16.86);
+    tl.to("#cap10", { opacity: 0, duration: 0.1, ease: "power2.in" }, 18.35);
+    tl.set("#cap10", { opacity: 0, visibility: "hidden" }, 18.45);
+    tl.fromTo("#cap11", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 18.81);
+    tl.to("#cap11", { opacity: 0, duration: 0.1, ease: "power2.in" }, 19.50);
+    tl.set("#cap11", { opacity: 0, visibility: "hidden" }, 19.60);
+    tl.fromTo("#cap12", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 19.71);
+    tl.to("#cap12", { opacity: 0, duration: 0.1, ease: "power2.in" }, 20.80);
+    tl.set("#cap12", { opacity: 0, visibility: "hidden" }, 20.90);
+    tl.fromTo("#cap13", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 21.31);
+    tl.to("#cap13", { opacity: 0, duration: 0.1, ease: "power2.in" }, 22.70);
+    tl.set("#cap13", { opacity: 0, visibility: "hidden" }, 22.80);
+    tl.fromTo("#cap14", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 23.16);
+    tl.to("#cap14", { opacity: 0, duration: 0.1, ease: "power2.in" }, 24.35);
+    tl.set("#cap14", { opacity: 0, visibility: "hidden" }, 24.45);
+    tl.fromTo("#cap15", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 24.41);
+    tl.to("#cap15", { opacity: 0, duration: 0.1, ease: "power2.in" }, 26.00);
+    tl.set("#cap15", { opacity: 0, visibility: "hidden" }, 26.10);
+    tl.fromTo("#cap16", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 26.06);
+    tl.to("#cap16", { opacity: 0, duration: 0.1, ease: "power2.in" }, 26.95);
+    tl.set("#cap16", { opacity: 0, visibility: "hidden" }, 27.05);
+    tl.fromTo("#cap17", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 27.01);
+    tl.to("#cap17", { opacity: 0, duration: 0.1, ease: "power2.in" }, 29.15);
+    tl.set("#cap17", { opacity: 0, visibility: "hidden" }, 29.25);
+    tl.fromTo("#cap18", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 29.70);
+    tl.to("#cap18", { opacity: 0, duration: 0.1, ease: "power2.in" }, 31.35);
+    tl.set("#cap18", { opacity: 0, visibility: "hidden" }, 31.45);
+    tl.fromTo("#cap19", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 31.74);
+    tl.to("#cap19", { opacity: 0, duration: 0.1, ease: "power2.in" }, 33.20);
+    tl.set("#cap19", { opacity: 0, visibility: "hidden" }, 33.30);
+    tl.fromTo("#cap20", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 33.26);
+    tl.to("#cap20", { opacity: 0, duration: 0.1, ease: "power2.in" }, 34.80);
+    tl.set("#cap20", { opacity: 0, visibility: "hidden" }, 34.90);
+    tl.fromTo("#cap21", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 35.53);
+    tl.to("#cap21", { opacity: 0, duration: 0.1, ease: "power2.in" }, 36.90);
+    tl.set("#cap21", { opacity: 0, visibility: "hidden" }, 37.00);
+    tl.fromTo("#cap22", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 36.96);
+    tl.to("#cap22", { opacity: 0, duration: 0.1, ease: "power2.in" }, 38.65);
+    tl.set("#cap22", { opacity: 0, visibility: "hidden" }, 38.75);
+    tl.fromTo("#cap23", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 38.71);
+    tl.to("#cap23", { opacity: 0, duration: 0.1, ease: "power2.in" }, 40.45);
+    tl.set("#cap23", { opacity: 0, visibility: "hidden" }, 40.55);
+    tl.fromTo("#cap24", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 40.99);
+    tl.to("#cap24", { opacity: 0, duration: 0.1, ease: "power2.in" }, 42.45);
+    tl.set("#cap24", { opacity: 0, visibility: "hidden" }, 42.55);
+    tl.fromTo("#cap25", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 42.51);
+    tl.to("#cap25", { opacity: 0, duration: 0.1, ease: "power2.in" }, 45.10);
+    tl.set("#cap25", { opacity: 0, visibility: "hidden" }, 45.20);
+    tl.fromTo("#cap26", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 45.44);
+    tl.to("#cap26", { opacity: 0, duration: 0.1, ease: "power2.in" }, 46.30);
+    tl.set("#cap26", { opacity: 0, visibility: "hidden" }, 46.40);
+    tl.fromTo("#cap27", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 46.36);
+    tl.to("#cap27", { opacity: 0, duration: 0.1, ease: "power2.in" }, 47.70);
+    tl.set("#cap27", { opacity: 0, visibility: "hidden" }, 47.80);
+    tl.fromTo("#cap28", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 48.73);
+    tl.to("#cap28", { opacity: 0, duration: 0.1, ease: "power2.in" }, 49.70);
+    tl.set("#cap28", { opacity: 0, visibility: "hidden" }, 49.80);
+    tl.fromTo("#cap29", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.14, ease: "power3.out" }, 50.02);
+    tl.to("#cap29", { opacity: 0, duration: 0.1, ease: "power2.in" }, 51.20);
+    tl.set("#cap29", { opacity: 0, visibility: "hidden" }, 51.30);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

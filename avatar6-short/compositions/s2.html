@@ -1,0 +1,152 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Noto Sans JP", sans-serif;
+      color: #161616;
+    }
+    .s2-band {
+      position: absolute;
+      left: 120px;
+      top: 290px;
+      width: 768px;
+      height: 330px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+    }
+    #s2-b {
+      opacity: 0;
+    }
+    #s2-chip {
+      font-size: 40px;
+      font-weight: 700;
+      background: #161616;
+      color: #ffffff;
+      padding: 8px 28px;
+      border-radius: 14px;
+    }
+    #s2-word {
+      font-size: 128px;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    #s2-word span {
+      display: inline-block;
+    }
+    #s2-lead {
+      font-size: 44px;
+      font-weight: 700;
+    }
+    #s2-row {
+      display: flex;
+      gap: 28px;
+    }
+    .s2-card {
+      background: #ffffff;
+      border: 5px solid #161616;
+      border-radius: 28px;
+      box-shadow: 10px 10px 0 #161616;
+      padding: 18px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      width: 300px;
+    }
+    .s2-card-label {
+      font-size: 48px;
+      font-weight: 900;
+    }
+    #s2-dots {
+      display: flex;
+      gap: 16px;
+    }
+    .s2-dot {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 5px solid #161616;
+      background: #ffffff;
+      font-family: "Archivo Black", sans-serif;
+      font-size: 28px;
+      line-height: 44px;
+      text-align: center;
+      color: #161616;
+    }
+    #s2-arrow {
+      width: 150px;
+      height: 54px;
+    }
+    #s2-stamp {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 16px;
+      margin: 0 auto;
+      width: max-content;
+      background: #ff3d6e;
+      color: #ffffff;
+      border: 5px solid #161616;
+      border-radius: 18px;
+      font-weight: 900;
+      font-size: 50px;
+      line-height: 1;
+      padding: 12px 24px;
+    }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div id="s2-a" class="s2-band">
+      <div id="s2-chip">一番の驚きは</div>
+      <div id="s2-word"><span>身</span><span>振</span><span>り</span><span>手</span><span>振</span><span>り</span></div>
+    </div>
+    <div id="s2-b" class="s2-band" data-layout-allow-overlap>
+      <div id="s2-lead">台本の意味を理解して</div>
+      <div id="s2-row">
+        <div id="s2-count" class="s2-card">
+          <div id="s2-dots"><div class="s2-dot">1</div><div class="s2-dot">2</div><div class="s2-dot">3</div></div>
+          <div class="s2-card-label">数える</div>
+        </div>
+        <div id="s2-point" class="s2-card">
+          <svg id="s2-arrow" viewBox="0 0 150 54" aria-hidden="true">
+            <path d="M6 27 H118" stroke="#161616" stroke-width="10" stroke-linecap="round" fill="none" />
+            <path d="M100 8 L140 27 L100 46" stroke="#161616" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </svg>
+          <div class="s2-card-label">指さす</div>
+        </div>
+      </div>
+      <div id="s2-stamp">ジェスチャーが自動で付く！</div>
+    </div>
+  </div>
+  <script>
+    // Local time: global 4.6 s = 0.
+    const tl = gsap.timeline({ paused: true });
+    // 「一番の驚きは」 ~4.9
+    tl.fromTo("#s2-chip", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.3);
+    // 「身振り手振り」 ~5.9: one character at a time, no translate.
+    tl.fromTo("#s2-word span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.09 }, 1.3);
+    // Blur swap to the gesture cards at 7.85 (台本の…)
+    tl.to("#s2-a", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in" }, 3.1);
+    tl.set("#s2-b", { opacity: 1 }, 3.26);
+    tl.fromTo("#s2-lead", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 3.26);
+    tl.set(["#s2-count", "#s2-point", "#s2-stamp"], { opacity: 0 }, 3.26);
+    // 「数える」 ~9.6 → local 5.0; dots light 1-2-3 with her fingers.
+    tl.fromTo("#s2-count", { opacity: 0, scale: 0.6, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.45, ease: "back.out(1.6)" }, 4.95);
+    tl.to("#s2-count .s2-dot:nth-child(1)", { backgroundColor: "#ff3d6e", color: "#ffffff", duration: 0.1 }, 5.35);
+    tl.to("#s2-count .s2-dot:nth-child(2)", { backgroundColor: "#ff3d6e", color: "#ffffff", duration: 0.1 }, 5.7);
+    tl.to("#s2-count .s2-dot:nth-child(3)", { backgroundColor: "#ff3d6e", color: "#ffffff", duration: 0.1 }, 6.05);
+    // 「指し示す」 ~11.5 → local 6.9; the arrow shoots right.
+    tl.fromTo("#s2-point", { opacity: 0, scale: 0.6, rotation: 6 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.45, ease: "back.out(1.6)" }, 6.9);
+    tl.fromTo("#s2-arrow", { x: -40 }, { x: 0, duration: 0.5, ease: "expo.out" }, 7.0);
+    // 「ジェスチャーが自動で」 ~13.9 → local 9.3
+    tl.to("#s2-lead", { opacity: 0, filter: "blur(6px)", duration: 0.14, ease: "power3.in" }, 9.16);
+    tl.fromTo("#s2-stamp", { opacity: 0, scale: 1.7, rotation: -10 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.32, ease: "back.out(2)" }, 9.3);
+    tl.to("#s2-b", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 10.9);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>

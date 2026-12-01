@@ -1,0 +1,155 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Noto Sans JP", sans-serif;
+      color: #161616;
+    }
+    .s5-band {
+      position: absolute;
+      left: 120px;
+      top: 290px;
+      width: 768px;
+      height: 330px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+    #s5-b,
+    #s5-c {
+      opacity: 0;
+    }
+    #s5-head {
+      font-size: 52px;
+      font-weight: 900;
+    }
+    #s5-sticker {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      background: #ffffff;
+      border: 5px solid #161616;
+      border-radius: 28px;
+      box-shadow: 10px 10px 0 #161616;
+      padding: 16px 34px;
+    }
+    #s5-cam {
+      width: 110px;
+      height: 90px;
+    }
+    #s5-sticker-text {
+      font-size: 72px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    #s5-to {
+      font-family: "Archivo Black", "Noto Sans JP", sans-serif;
+      font-size: 44px;
+      background: #161616;
+      color: #ffffff;
+      padding: 6px 24px;
+      border-radius: 14px;
+    }
+    #s5-jitsu {
+      font-size: 120px;
+      font-weight: 900;
+    }
+    #s5-c {
+      flex-direction: row;
+      gap: 40px;
+    }
+    #s5-polaroid {
+      background: #ffffff;
+      border: 5px solid #161616;
+      box-shadow: 10px 10px 0 #161616;
+      padding: 14px 14px 46px;
+      width: 236px;
+    }
+    #s5-photo {
+      display: block;
+      width: 198px;
+      height: 230px;
+      object-fit: cover;
+      object-position: 50% 18%;
+    }
+    #s5-c-text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    #s5-one {
+      font-size: 78px;
+      font-weight: 900;
+      line-height: 1.05;
+      white-space: nowrap;
+    }
+    #s5-one em {
+      font-style: normal;
+      background: #ff3d6e;
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 0 12px;
+    }
+    #s5-me {
+      font-size: 44px;
+      font-weight: 900;
+      background: #161616;
+      color: #ffffff;
+      padding: 8px 24px;
+      border-radius: 14px;
+    }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <div id="s5-a" class="s5-band">
+      <div id="s5-head">作ったアバターも</div>
+      <div id="s5-sticker">
+        <svg id="s5-cam" viewBox="0 0 110 90" aria-hidden="true">
+          <rect x="6" y="20" width="98" height="64" rx="12" fill="#ffffff" stroke="#161616" stroke-width="7" />
+          <rect x="34" y="8" width="42" height="18" rx="5" fill="#161616" />
+          <circle cx="55" cy="52" r="19" fill="#ffffff" stroke="#161616" stroke-width="7" />
+          <path id="s5-slash" d="M10 86 L100 6" stroke="#ff3d6e" stroke-width="10" stroke-linecap="round" />
+        </svg>
+        <div id="s5-sticker-text">撮り直しなし</div>
+      </div>
+      <div id="s5-to">→ Avatar 6</div>
+    </div>
+    <div id="s5-b" class="s5-band">
+      <div id="s5-jitsu">実は…</div>
+    </div>
+    <div id="s5-c" class="s5-band">
+      <div id="s5-polaroid"><img id="s5-photo" src="assets/avatar_preview.webp" alt="アバターの元になった写真" /></div>
+      <div id="s5-c-text">
+        <div id="s5-one"><em>写真1枚</em>から</div>
+        <div id="s5-me">この私ができました</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Local time: global 31.5 s = 0.
+    const tl = gsap.timeline({ paused: true });
+    // 「作ったアバターも」 ~31.9
+    tl.fromTo("#s5-head", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.35);
+    // 「撮り直しなしで」 ~33.1: sticker, then the slash strikes the camera.
+    tl.fromTo("#s5-sticker", { opacity: 0, scale: 0.6, rotation: -6 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.45, ease: "back.out(1.6)" }, 1.55);
+    tl.fromTo("#s5-slash", { scale: 0, opacity: 0, transformOrigin: "0% 100%" }, { scale: 1, opacity: 1, duration: 0.25, ease: "power3.out" }, 1.9);
+    // 「アバター6に」 ~34.4
+    tl.fromTo("#s5-to", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, 2.85);
+    tl.to("#s5-a", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in" }, 3.9);
+    // 「実は」 35.57
+    tl.set("#s5-b", { opacity: 1 }, 4.06);
+    tl.fromTo("#s5-jitsu", { opacity: 0, scale: 1.25, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "expo.out" }, 4.06);
+    tl.to("#s5-b", { opacity: 0, filter: "blur(8px)", duration: 0.16, ease: "power3.in" }, 5.35);
+    // 「写真1枚から」 ~37.0: the polaroid slaps down.
+    tl.set("#s5-c", { opacity: 1 }, 5.5);
+    tl.fromTo("#s5-polaroid", { opacity: 0, scale: 1.5, rotation: 14, y: -60 }, { opacity: 1, scale: 1, rotation: -5, y: 0, duration: 0.45, ease: "back.out(1.5)" }, 5.5);
+    tl.fromTo("#s5-one", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 5.75);
+    // 「作ったアバターなんです」 ~38.8
+    tl.fromTo("#s5-me", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, 7.3);
+    tl.to("#s5-c", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 9.1);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>

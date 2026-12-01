@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Noto Sans JP", sans-serif;
+      color: #161616;
+    }
+    #s7-band {
+      position: absolute;
+      left: 120px;
+      top: 290px;
+      width: 768px;
+      height: 330px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+    }
+    #s7-line {
+      font-size: 52px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    #s7-card {
+      background: #ffffff;
+      border: 5px solid #161616;
+      border-radius: 32px;
+      box-shadow: 12px 12px 0 #161616;
+      padding: 6px 56px 14px;
+      font-family: "Archivo Black", "Noto Sans JP", sans-serif;
+      font-size: 120px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    #s7-six {
+      color: #ff3d6e;
+    }
+  </style>
+  <div id="root" data-composition-id="s7" data-width="1080" data-height="1920">
+    <div id="s7-band">
+      <div id="s7-line">あなたのアバターも、今日から</div>
+      <div id="s7-card">Avatar <span id="s7-six">6</span></div>
+    </div>
+  </div>
+  <script>
+    // Local time: global 48.6 s = 0. 「あなたのアバターも」48.77, 「今日から」50.06, 「アバター6で」~50.7
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s7-line", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.25);
+    tl.fromTo("#s7-card", { opacity: 0, scale: 1.8, rotation: 10 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.42, ease: "back.out(1.8)" }, 1.5);
+    window.__timelines["s7"] = tl;
+  </script>
+</template>

@@ -1,0 +1,105 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Noto Sans JP", sans-serif;
+      color: #161616;
+    }
+    #s3-band {
+      position: absolute;
+      left: 120px;
+      top: 290px;
+      width: 768px;
+      height: 330px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 52px;
+    }
+    #s3-head {
+      font-size: 58px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    #s3-head span {
+      display: inline-block;
+    }
+    #s3-box {
+      position: relative;
+      width: 700px;
+      background: #ffffff;
+      border: 5px solid #161616;
+      border-radius: 28px;
+      box-shadow: 10px 10px 0 #161616;
+      padding: 18px 30px 24px;
+    }
+    #s3-label {
+      font-family: "Space Mono", monospace;
+      font-size: 28px;
+      font-weight: 700;
+      color: #5a5a5a;
+      margin-bottom: 6px;
+    }
+    #s3-text {
+      font-size: 50px;
+      font-weight: 900;
+      line-height: 1.2;
+      min-height: 60px;
+      white-space: nowrap;
+    }
+    #s3-text span {
+      opacity: 0;
+    }
+    #s3-caret {
+      display: inline-block;
+      width: 6px;
+      height: 50px;
+      background: #ff3d6e;
+      vertical-align: -8px;
+      margin-left: 4px;
+    }
+    #s3-stamp {
+      position: absolute;
+      right: 12px;
+      top: -40px;
+      background: #ff3d6e;
+      color: #ffffff;
+      border: 5px solid #161616;
+      border-radius: 18px;
+      font-weight: 900;
+      font-size: 48px;
+      line-height: 1;
+      padding: 12px 22px;
+    }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div id="s3-band">
+      <div id="s3-head"><span>動きは</span><span>言葉で</span><span>指示できる</span></div>
+      <div id="s3-box" data-layout-allow-overlap>
+        <div id="s3-label">motion prompt</div>
+        <div id="s3-text"><span>「</span><span>落</span><span>ち</span><span>着</span><span>い</span><span>て</span><span>」</span><span>「</span><span>笑</span><span>顔</span><span>で</span><span>」</span><i id="s3-caret"></i></div>
+        <div id="s3-stamp">書くだけ！</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Local time: global 15.7 s = 0.
+    const tl = gsap.timeline({ paused: true });
+    // 「しかも動きは」~16.4, 「言葉で」~17.0, 「指示できます」~17.5: per word, light to ink.
+    tl.fromTo("#s3-head span", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.14, ease: "power4.out", stagger: 0.55 }, 0.65);
+    tl.fromTo("#s3-box", { opacity: 0, y: 40, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" }, 2.4);
+    tl.set("#s3-stamp", { opacity: 0 }, 0);
+    // Typing: 「落ち着いて」 at 18.85 (local 3.15), 「笑顔で」 at 19.8 (local 4.1).
+    const chars = gsap.utils.toArray("#s3-text span");
+    const t1 = [3.05, 3.15, 3.25, 3.35, 3.45, 3.55, 3.65];
+    const t2 = [4.0, 4.1, 4.2, 4.3, 4.4];
+    chars.slice(0, 7).forEach((el, i) => tl.set(el, { opacity: 1 }, t1[i]));
+    chars.slice(7).forEach((el, i) => tl.set(el, { opacity: 1 }, t2[i]));
+    // 「と書くだけ」 ~20.4
+    tl.fromTo("#s3-stamp", { opacity: 0, scale: 1.7, rotation: 12 }, { opacity: 1, scale: 1, rotation: 5, duration: 0.3, ease: "back.out(2)" }, 4.7);
+    tl.to("#s3-band", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 5.2);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

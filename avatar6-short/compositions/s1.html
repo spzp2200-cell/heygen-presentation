@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: "Noto Sans JP", sans-serif;
+      color: #161616;
+    }
+    #s1-band {
+      position: absolute;
+      left: 120px;
+      top: 290px;
+      width: 768px;
+      height: 330px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 22px;
+    }
+    #s1-tag {
+      font-size: 40px;
+      font-weight: 700;
+      background: #161616;
+      color: #ffffff;
+      padding: 8px 28px;
+      border-radius: 14px;
+    }
+    #s1-card {
+      position: relative;
+      background: #ffffff;
+      border: 5px solid #161616;
+      border-radius: 32px;
+      box-shadow: 12px 12px 0 #161616;
+      padding: 6px 56px 14px;
+      font-family: "Archivo Black", "Noto Sans JP", sans-serif;
+      font-size: 120px;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    #s1-six {
+      display: inline-block;
+      color: #ff3d6e;
+    }
+    #s1-stamp {
+      position: absolute;
+      right: -44px;
+      top: -74px;
+      background: #ff3d6e;
+      color: #ffffff;
+      border: 5px solid #161616;
+      border-radius: 18px;
+      font-family: "Noto Sans JP", sans-serif;
+      font-weight: 900;
+      font-size: 52px;
+      line-height: 1;
+      padding: 12px 20px;
+    }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div id="s1-band">
+      <div id="s1-tag">HeyGen 新モデル</div>
+      <div id="s1-card">Avatar <span id="s1-six">6</span><div id="s1-stamp">進化！</div></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 is the thumbnail: tag and card are already on screen.
+    tl.set(["#s1-tag", "#s1-card"], { opacity: 1 }, 0);
+    tl.fromTo("#s1-card", { scale: 0.94, rotation: -3 }, { scale: 1, rotation: -2, duration: 0.6, ease: "back.out(1.6)" }, 0.05);
+    // 「アバター6」 is spoken at ~2.1 s: the 6 punches.
+    tl.fromTo("#s1-six", { scale: 1 }, { scale: 1.32, duration: 0.12, ease: "power3.out" }, 2.1);
+    tl.to("#s1-six", { scale: 1, duration: 0.5, ease: "elastic.out(1, 0.5)" }, 2.22);
+    // 「進化しました」 at ~3.1 s: the stamp slaps on the corner.
+    tl.fromTo("#s1-stamp", { opacity: 0, scale: 1.8, rotation: 14 }, { opacity: 1, scale: 1, rotation: 8, duration: 0.32, ease: "back.out(2)" }, 3.1);
+    // Out: blur swap into the next chapter.
+    tl.to("#s1-band", { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" }, 4.4);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>
