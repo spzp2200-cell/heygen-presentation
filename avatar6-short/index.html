@@ -145,8 +145,8 @@
     <script>
       const tl = gsap.timeline({ paused: true });
 
-      // Avatar sits in the lower part of the frame: head ~y740, leaving the hero band on top.
-      tl.set("#avatar-rig", { scale: 0.82, y: 0 }, 0);
+      // Avatar fills the frame width (its own edges = the screen edges), pushed down 240 px: head ~y720, hero band on top.
+      tl.set("#avatar-rig", { scale: 1, y: 240 }, 0);
 
       // Colour flood on each chapter seam.
       const floods = [
@@ -163,10 +163,10 @@
       });
 
       // Punch-ins on the emphasis lines, back out on the next sentence.
-      tl.to("#avatar-rig", { scale: 0.88, y: 86, duration: 0.35, ease: "expo.out" }, 27.0);
-      tl.to("#avatar-rig", { scale: 0.82, y: 0, duration: 0.6, ease: "power2.inOut" }, 29.6);
-      tl.to("#avatar-rig", { scale: 0.88, y: 86, duration: 0.35, ease: "expo.out" }, 35.55);
-      tl.to("#avatar-rig", { scale: 0.82, y: 0, duration: 0.6, ease: "power2.inOut" }, 40.6);
+      tl.to("#avatar-rig", { scale: 1.07, y: 340, duration: 0.35, ease: "expo.out" }, 27.0);
+      tl.to("#avatar-rig", { scale: 1, y: 240, duration: 0.6, ease: "power2.inOut" }, 29.6);
+      tl.to("#avatar-rig", { scale: 1.07, y: 340, duration: 0.35, ease: "expo.out" }, 35.55);
+      tl.to("#avatar-rig", { scale: 1, y: 240, duration: 0.6, ease: "power2.inOut" }, 40.6);
 
       // End: fade the whole picture out over the frozen last frame.
       tl.to("#fader", { opacity: 1, duration: 0.4, ease: "power2.in" }, 52.15);
