@@ -1,4 +1,4 @@
-# REVIEW — draft 2
+# REVIEW — final (renders/final.mp4, high quality)
 
 ## 作り
 - A-roll: HeyGen Avatar 6 Pro、写真アバター「Short-haired woman with round glasses」、声 Honoka、9:16 1080p、透過WebM、51.3 s。
