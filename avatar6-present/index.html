@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --ground: #16213a;
+        --ink: #16213a;
+        --paper: #ffffff;
+        --accent: #ffd23f;
+        /* Avatar placement (9:16 transparent WebM): width, left, top. */
+        --av-w: 1100px;
+        --av-h: 1956px;
+        --av-left: -250px;
+        --av-top: 780px;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: var(--ground); }
+      #root { width: 100%; height: 100%; position: relative; font-family: "Noto Sans JP", sans-serif; }
+      #disc { position: absolute; left: -110px; top: 1110px; width: 860px; height: 860px; border-radius: 50%; background: var(--accent); z-index: 1; }
+      #avatar-rig { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 2; overflow: hidden; }
+      #avatar, #avatar-hold { position: absolute; left: var(--av-left); top: var(--av-top); width: var(--av-w); height: var(--av-h); object-fit: contain; }
+      #slide { position: absolute; left: 100px; top: 300px; width: 800px; height: 560px; background: var(--paper); border-radius: 28px; z-index: 3; overflow: hidden; opacity: 0; }
+      #slide-head { position: absolute; left: 0; top: 0; width: 100%; height: 70px; display: flex; align-items: center; justify-content: space-between;
+        padding: 0 30px; border-bottom: 3px solid #e7e9ef; }
+      #slide-title { font-family: "Archivo Black", sans-serif; font-size: 28px; color: var(--ink); letter-spacing: 0.02em; }
+      #slide-title b { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--accent); margin-right: 12px; vertical-align: 1px; }
+      #pages { position: relative; width: 130px; height: 36px; }
+      .pg { position: absolute; right: 0; top: 0; font-family: "Archivo Black", sans-serif; font-size: 28px; color: #6b7487; opacity: 0; }
+      #pg1 { opacity: 1; }
+      .scene-host { z-index: 5; }
+      #captions { z-index: 6; }
+      #fader { position: absolute; inset: 0; background: var(--ground); opacity: 0; z-index: 20; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.4" data-width="1080" data-height="1920">
+      <div id="disc"></div>
+      <div id="avatar-rig">
+        <video id="avatar" class="clip" src="assets/avatar.webm" data-start="0" data-duration="30.83"
+          data-track-index="0" data-has-audio="true" playsinline></video>
+        <img id="avatar-hold" class="clip" src="assets/avatar_last.png" alt="" data-start="30.83" data-duration="1.57" data-track-index="0" />
+      </div>
+
+      <div id="slide">
+        <div id="slide-head">
+          <div id="slide-title"><b></b>HeyGen Avatar 6</div>
+          <div id="pages">
+            <div id="pg1" class="pg">01 / 06</div><div id="pg2" class="pg">02 / 06</div><div id="pg3" class="pg">03 / 06</div>
+            <div id="pg4" class="pg">04 / 06</div><div id="pg5" class="pg">05 / 06</div><div id="pg6" class="pg">06 / 06</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="s1" class="scene-host" data-composition-id="s1" data-composition-src="compositions/s1.html"
+        data-start="0" data-duration="4.9" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s2" class="scene-host" data-composition-id="s2" data-composition-src="compositions/s2.html"
+        data-start="4.9" data-duration="4.7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s3" class="scene-host" data-composition-id="s3" data-composition-src="compositions/s3.html"
+        data-start="9.6" data-duration="5.8" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s4" class="scene-host" data-composition-id="s4" data-composition-src="compositions/s4.html"
+        data-start="15.4" data-duration="8.85" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s5" class="scene-host" data-composition-id="s5" data-composition-src="compositions/s5.html"
+        data-start="24.25" data-duration="3.45" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      <div id="s6" class="scene-host" data-composition-id="s6" data-composition-src="compositions/s6.html"
+        data-start="27.7" data-duration="4.7" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+
+      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
+        data-start="0" data-duration="31.2" data-track-index="2" data-track-kind="captions" data-width="1080" data-height="1920"></div>
+
+      <div id="fader"></div>
+
+      <audio id="bgm" class="clip" src="assets/bgm.mp3" data-start="0" data-duration="32.4"
+        data-track-index="3" data-volume="0.2" data-fade-in="0.3" data-fade-out="1.2"></audio>
+      <audio id="wh1" class="clip" src="assets/sfx_a4855a82116cd4cc.mp3" data-start="4.6" data-duration="1.4" data-track-index="4" data-volume="0.22"></audio>
+      <audio id="wh2" class="clip" src="assets/sfx_f21dfc942d4165a2.mp3" data-start="9.3" data-duration="1.28" data-track-index="4" data-volume="0.22"></audio>
+      <audio id="wh3" class="clip" src="assets/sfx_a4855a82116cd4cc.mp3" data-start="15.1" data-duration="1.4" data-track-index="4" data-volume="0.22"></audio>
+      <audio id="wh4" class="clip" src="assets/sfx_f21dfc942d4165a2.mp3" data-start="23.95" data-duration="1.28" data-track-index="4" data-volume="0.22"></audio>
+      <audio id="wh5" class="clip" src="assets/sfx_a4855a82116cd4cc.mp3" data-start="27.4" data-duration="1.4" data-track-index="4" data-volume="0.22"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      // The slide card slides in from the right like a presentation opening.
+      tl.fromTo("#slide", { opacity: 0, x: 140 }, { opacity: 1, x: 0, duration: 0.55, ease: "expo.out" }, 0.05);
+      // Page counter flips on each page turn.
+      [[4.9, 2], [9.6, 3], [15.4, 4], [24.25, 5], [27.7, 6]].forEach(([t, n]) => {
+        tl.to("#pg" + (n - 1), { opacity: 0, y: -14, duration: 0.18, ease: "power3.in" }, t - 0.1);
+        tl.fromTo("#pg" + n, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "expo.out" }, t + 0.08);
+        // A small page-turn nudge of the card.
+        tl.fromTo("#slide", { x: 0 }, { x: -10, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, t - 0.05);
+      });
+      // End: hold, then fade to the ground colour.
+      tl.to("#fader", { opacity: 1, duration: 0.45, ease: "power2.in" }, 31.95);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

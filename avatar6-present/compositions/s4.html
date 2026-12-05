@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #16213a; }
+    .band { position: absolute; left: 130px; top: 390px; width: 740px; height: 450px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .mark { position: relative; display: inline-block; padding: 0 10px; }
+    .mark i { position: absolute; left: 0; right: 0; bottom: 6%; height: 42%; background: #ffd23f; z-index: 0; transform-origin: 0 50%; }
+    .mark > span { position: relative; z-index: 1; }
+    .label { font-size: 34px; font-weight: 700; color: #6b7487; }
+    .s4-band { gap: 18px; align-items: stretch; }
+    .s4-row { position: relative; display: flex; align-items: center; gap: 22px; height: 100px; padding: 0 22px;
+      border: 4px solid #d9dde6; border-radius: 18px; opacity: 0; }
+    .s4-num { width: 60px; height: 60px; border-radius: 50%; background: #16213a; color: #ffffff; flex: none;
+      font-family: "Archivo Black", sans-serif; font-size: 32px; line-height: 60px; text-align: center; }
+    .s4-text { font-size: 48px; font-weight: 900; line-height: 1; white-space: nowrap; }
+    .s4-tag { margin-left: auto; font-family: "Archivo Black", sans-serif; font-size: 30px; line-height: 1; padding: 12px 16px;
+      background: #16213a; color: #ffffff; border-radius: 10px; white-space: nowrap; }
+    #s4-auto { position: absolute; right: 18px; top: 26px; font-size: 36px; font-weight: 900; line-height: 1; padding: 10px 18px;
+      background: #ffd23f; border-radius: 999px; opacity: 0; z-index: 2; }
+    #s4-check { width: 58px; height: 58px; border-radius: 50%; background: #ffd23f; display: flex; align-items: center; justify-content: center; flex: none; opacity: 0; }
+    #s4-list { position: relative; display: flex; flex-direction: column; gap: 18px; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div class="band s4-band">
+      <div id="s4-list">
+        <div id="s4-r1" class="s4-row"><div class="s4-num">1</div><div class="s4-text">台本づくり</div></div>
+        <div id="s4-r2" class="s4-row"><div class="s4-num">2</div><div class="s4-text">動画編集</div><div class="s4-tag">HyperFrames</div></div>
+        <div id="s4-r3" class="s4-row"><div class="s4-num">3</div><div class="s4-text">Instagram投稿</div><div class="s4-tag">Muse</div>
+          <div id="s4-check"><svg width="34" height="34" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 16 L12 22 L24 8" stroke="#16213a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        </div>
+        <div id="s4-auto">ぜんぶ自動化</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Local time: global 15.4 s = 0. Each step lights when it is named.
+    const tl = gsap.timeline({ paused: true });
+    const step = (id, t) => {
+      tl.fromTo(id, { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, t);
+      tl.to(id, { borderColor: "#16213a", duration: 0.15, ease: "none" }, t + 0.1);
+    };
+    step("#s4-r1", 0.05);   // 「台本づくりから」 15.4
+    step("#s4-r2", 1.1);    // 「ハイパーフレームズでの動画編集」 16.5
+    // 「自動化」 18.84: the pill drops in between the steps.
+    tl.fromTo("#s4-auto", { opacity: 0, scale: 1.5, rotation: -8 }, { opacity: 1, scale: 1, rotation: -4, duration: 0.35, ease: "back.out(2)" }, 3.42);
+    step("#s4-r3", 6.1);    // 「ミューズが」 21.57 →「インスタグラムに自動投稿」
+    tl.fromTo("#s4-check", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 7.8);   // 「投稿」 23.45
+    tl.to(".s4-band", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 8.6);
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

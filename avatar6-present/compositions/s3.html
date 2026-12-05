@@ -1,0 +1,42 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #16213a; }
+    .band { position: absolute; left: 130px; top: 390px; width: 740px; height: 450px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .mark { position: relative; display: inline-block; padding: 0 10px; }
+    .mark i { position: absolute; left: 0; right: 0; bottom: 6%; height: 42%; background: #ffd23f; z-index: 0; transform-origin: 0 50%; }
+    .mark > span { position: relative; z-index: 1; }
+    .label { font-size: 34px; font-weight: 700; color: #6b7487; }
+    .s3-band { gap: 0; }
+    .s3-box { width: 560px; padding: 22px 0 26px; text-align: center; font-family: "Archivo Black", sans-serif; font-size: 52px; line-height: 1;
+      border-radius: 18px; opacity: 0; }
+    #s3-cc { background: #16213a; color: #ffffff; }
+    #s3-hf { background: #ffffff; color: #16213a; border: 5px solid #16213a; }
+    #s3-plug { position: relative; width: 60px; height: 70px; }
+    #s3-wire { position: absolute; left: 26px; top: 0; width: 8px; height: 70px; background: #16213a; transform-origin: 50% 0; }
+    #s3-dot { position: absolute; left: 6px; top: 13px; width: 48px; height: 48px; border-radius: 50%; background: #ffd23f; border: 5px solid #16213a;
+      font-family: "Archivo Black", sans-serif; font-size: 30px; line-height: 36px; text-align: center; opacity: 0; }
+    #s3-use { margin-top: 26px; font-size: 56px; font-weight: 900; line-height: 1.2; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div class="band s3-band">
+      <div id="s3-cc" class="s3-box">Claude Code</div>
+      <div id="s3-plug"><div id="s3-wire"></div><div id="s3-dot">+</div></div>
+      <div id="s3-hf" class="s3-box">HyperFrames</div>
+      <div id="s3-use"><span class="mark"><i id="s3-m"></i><span>しっかり使いこなせる</span></span></div>
+    </div>
+  </div>
+  <script>
+    // Local time: global 9.6 s = 0.
+    const tl = gsap.timeline({ paused: true });
+    tl.set("#s3-wire", { scaleY: 0 }, 0);
+    tl.fromTo("#s3-cc", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 0.95);   // 「クロードコード」 10.58
+    tl.to("#s3-wire", { scaleY: 1, duration: 0.35, ease: "expo.out" }, 1.75);                                     // 「つなげると」 11.35
+    tl.fromTo("#s3-dot", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 1.95);
+    tl.fromTo("#s3-hf", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 2.55);   // 「ハイパーフレームズ」 12.16
+    tl.fromTo("#s3-use", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 4.08);   // 「しっかり」 13.7
+    tl.fromTo("#s3-m", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 4.4);
+    tl.to(".s3-band", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 5.55);
+    window.__timelines["s3"] = tl;
+  </script>
+</template>

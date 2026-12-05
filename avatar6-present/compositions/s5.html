@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #16213a; }
+    .band { position: absolute; left: 130px; top: 390px; width: 740px; height: 450px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .mark { position: relative; display: inline-block; padding: 0 10px; }
+    .mark i { position: absolute; left: 0; right: 0; bottom: 6%; height: 42%; background: #ffd23f; z-index: 0; transform-origin: 0 50%; }
+    .mark > span { position: relative; z-index: 1; }
+    .label { font-size: 34px; font-weight: 700; color: #6b7487; }
+    .s5-band { gap: 26px; }
+    #s5-you { opacity: 0; }
+    #s5-bubble { position: relative; padding: 26px 36px; background: #16213a; color: #ffffff; border-radius: 28px 28px 28px 6px;
+      font-size: 50px; font-weight: 700; line-height: 1.2; opacity: 0; }
+    #s5-typed { display: inline-block; overflow: hidden; white-space: nowrap; vertical-align: bottom; width: 0; }
+    #s5-just { font-size: 76px; font-weight: 900; line-height: 1.2; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s5" data-width="1080" data-height="1920">
+    <div class="band s5-band">
+      <div id="s5-you" class="label">あなたは</div>
+      <div id="s5-bubble"><span id="s5-typed">こんな動画を作って！</span></div>
+      <div id="s5-just"><span class="mark"><i id="s5-m"></i><span>伝えるだけ</span></span></div>
+    </div>
+  </div>
+  <script>
+    // Local time: global 24.25 s = 0.
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s5-you", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.08);    // 「あなたは」 24.33
+    tl.fromTo("#s5-bubble", { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(1.8)" }, 0.85);
+    tl.to("#s5-typed", { width: 500, duration: 0.85, ease: "steps(10)" }, 0.95);                                      // 「作りたい動画を」 25.18
+    tl.fromTo("#s5-just", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 2.0);      // 「伝えるだけ」 26.29
+    tl.fromTo("#s5-m", { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "expo.out" }, 2.3);
+    tl.to(".s5-band", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 3.2);
+    window.__timelines["s5"] = tl;
+  </script>
+</template>
