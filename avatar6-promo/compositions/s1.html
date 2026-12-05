@@ -1,0 +1,39 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #ffffff; }
+    .s1-band { position: absolute; left: 120px; top: 330px; width: 768px; height: 290px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+    #s1-chip { font-family: "Archivo Black", sans-serif; font-size: 40px; line-height: 1;
+      padding: 12px 26px; background: rgba(11, 15, 26, 0.92); border: 3px solid #ff4fd8; border-radius: 10px; opacity: 0; }
+    #s1-plate { display: flex; align-items: baseline; gap: 26px; padding: 18px 40px 22px;
+      background: rgba(11, 15, 26, 0.92); border: 3px solid #ffffff; border-radius: 12px; opacity: 0; }
+    #s1-word { font-family: "Archivo Black", sans-serif; font-size: 112px; line-height: 1; letter-spacing: 0.01em; }
+    #s1-six { font-family: "Archivo Black", sans-serif; font-size: 150px; line-height: 1; color: #ffffff; }
+    #s1-line { position: absolute; left: 0; bottom: -3px; height: 6px; width: 100%; background: #3fe7ff; transform-origin: 0 50%; }
+    #s1-plate { position: relative; }
+    #s1-tag { font-size: 42px; font-weight: 900; padding: 8px 24px; background: #3fe7ff; color: #0b0f1a; border-radius: 8px; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1080" data-height="1920">
+    <div class="s1-band">
+      <div id="s1-chip">HeyGen</div>
+      <div id="s1-plate"><span id="s1-word">AVATAR</span><span id="s1-six">6</span><div id="s1-line"></div></div>
+      <div id="s1-tag">進化しました</div>
+    </div>
+  </div>
+  <script>
+    // Local = global (starts at 0).
+    const tl = gsap.timeline({ paused: true });
+    // 「HeyGenの」 ~0.1: the chip switches on.
+    tl.fromTo("#s1-chip", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.1);
+    // 「アバター6に」 1.72: the plate switches on, the line runs left to right.
+    tl.fromTo("#s1-plate", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.12, ease: "power2.out" }, 1.7);
+    tl.fromTo("#s1-line", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "expo.out" }, 1.78);
+    // 「6」 ~2.35 turns cyan.
+    tl.fromTo("#s1-six", { color: "#ffffff", scale: 1 }, { color: "#3fe7ff", scale: 1.12, duration: 0.25, ease: "back.out(2)" }, 2.35);
+    // 「進化しました」 ~2.75
+    tl.fromTo("#s1-tag", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 2.75);
+    // Exit before S2.
+    tl.to(".s1-band", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 4.05);
+    window.__timelines["s1"] = tl;
+  </script>
+</template>

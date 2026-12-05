@@ -1,0 +1,36 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #ffffff; }
+    .s4-band { position: absolute; left: 120px; top: 330px; width: 768px; height: 290px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+    .s4-node { position: relative; width: 600px; display: flex; align-items: center; gap: 22px; padding: 12px 18px;
+      background: rgba(11, 15, 26, 0.92); border: 3px solid #3fe7ff; border-radius: 12px; opacity: 0; }
+    .s4-role { font-size: 34px; font-weight: 900; line-height: 1; padding: 8px 14px; border-radius: 8px;
+      background: #3fe7ff; color: #0b0f1a; }
+    .s4-name { font-family: "Archivo Black", sans-serif; font-size: 46px; line-height: 1; white-space: nowrap; }
+    #s4-check { position: absolute; right: 18px; top: 50%; margin-top: -28px; width: 56px; height: 56px; border-radius: 50%;
+      background: #ff4fd8; display: flex; align-items: center; justify-content: center; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div class="s4-band">
+      <div id="s4-n1" class="s4-node"><div class="s4-role">生成</div><div class="s4-name">Claude Code</div></div>
+      <div id="s4-n2" class="s4-node"><div class="s4-role">編集</div><div class="s4-name">HyperFrames</div></div>
+      <div id="s4-n3" class="s4-node"><div class="s4-role">投稿</div><div class="s4-name">Muse</div>
+        <div id="s4-check"><svg width="32" height="32" viewBox="0 0 30 30" aria-hidden="true"><path d="M6 16 L12 22 L24 8" stroke="#0b0f1a" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Local time: global 11.6 s = 0. Each tool's row switches on when it is named; the earlier rows dim back.
+    const tl = gsap.timeline({ paused: true });
+    const on = (id, t) => tl.fromTo(id, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, t);
+    const dim = (id, t) => tl.to(id, { borderColor: "rgba(255,255,255,0.3)", duration: 0.25, ease: "power2.out" }, t);
+    on("#s4-n1", 0.95);                     // 「Claude Code」 12.58
+    dim("#s4-n1", 2.9); on("#s4-n2", 2.9);  // 「HyperFrames」 14.53
+    dim("#s4-n2", 5.08); on("#s4-n3", 5.08);// 「Muse」 ~16.7
+    // 「投稿まで」 ~18.4: tick.
+    tl.fromTo("#s4-check", { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 6.75);
+    tl.to(".s4-band", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 8.1);
+    window.__timelines["s4"] = tl;
+  </script>
+</template>

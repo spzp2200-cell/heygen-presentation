@@ -1,0 +1,35 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: "Noto Sans JP", sans-serif; color: #ffffff; }
+    .s2-band { position: absolute; left: 120px; top: 330px; width: 768px; height: 290px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+    #s2-lead { font-size: 44px; font-weight: 700; padding: 10px 26px; background: rgba(11, 15, 26, 0.92);
+      border-left: 6px solid #3fe7ff; border-radius: 8px; opacity: 0; }
+    #s2-row { display: flex; gap: 22px; }
+    .s2-key { font-size: 64px; font-weight: 900; line-height: 1; padding: 18px 24px 22px; white-space: nowrap;
+      background: rgba(11, 15, 26, 0.92); border: 3px solid #ffffff; border-radius: 12px; opacity: 0; }
+    #s2-k3 { background: #3fe7ff; color: #0b0f1a; border-color: #3fe7ff; }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div class="s2-band">
+      <div id="s2-lead">台本に合わせて</div>
+      <div id="s2-row">
+        <div id="s2-k1" class="s2-key">身振り</div>
+        <div id="s2-k2" class="s2-key">手振り</div>
+        <div id="s2-k3" class="s2-key">自動</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Local time: global 4.3 s = 0.
+    const tl = gsap.timeline({ paused: true });
+    // 「台本に合わせて」 4.41
+    tl.fromTo("#s2-lead", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out" }, 0.08);
+    // 「身振り」 5.93 /「手振り」 ~6.5 /「自動」 ~7.1, one plate per word.
+    tl.fromTo("#s2-k1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 1.6);
+    tl.fromTo("#s2-k2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 2.15);
+    tl.fromTo("#s2-k3", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 2.75);
+    tl.to(".s2-band", { opacity: 0, filter: "blur(8px)", duration: 0.2, ease: "power3.in" }, 3.5);
+    window.__timelines["s2"] = tl;
+  </script>
+</template>
